@@ -1,4 +1,4 @@
-#the program below observes the weather conditions datas of İzmir and calculates the maximum safe speed for viecheles 
+#the program below observes the weather conditions datas of İzmir and calculates the maximum safe speed for vehicles 
 import urllib.request , urllib.error 
 from bs4 import BeautifulSoup
 import math
@@ -71,7 +71,7 @@ soup1 = BeautifulSoup(html1, 'html.parser')
 tagsTemp = soup.find('span', {'data-testid': 'TemperatureValue'})
 
 for span in tagsTemp:
-    textTemp = span.text.strip() #in order to convert the tag to list of strings   
+    textTemp = span.text.strip() #in order to convert the tag to strings   
     
     if textTemp.isdigit():     #just observing the digits    
         temperture = int(textTemp)
@@ -82,9 +82,9 @@ for span in tagsTemp:
 tagsWind = soup.find_all('span')
 
 for span in tagsWind:
-    textWind = span.text.strip() #in order to convert the tag to string  
+    textWind = span.text.strip()
     
-    if textWind.isdigit():     #just observing the digits    
+    if textWind.isdigit():     
         wind = int(textWind)
         print(f"The wind speed is {wind} km/h")
         break
@@ -94,7 +94,7 @@ i = 0
 tagsDew = soup.find_all('span', {'data-testid': 'TemperatureValue'})
 
 for span in tagsDew:
-    textDew = span.text.strip() #in order to convert the tag to string   
+    textDew = span.text.strip() 
     textD = textDew.split()
     i = i + 1 #Since the html code of the site contains many span, I found the order of the dew point manually which is 7th 
     if i == 7: 
@@ -107,7 +107,7 @@ for span in tagsDew:
 tagsRain = soup1.find('span', {'data-testid': 'AccumulationValue'})
 
 for span in tagsRain:
-        textRain = span.text.strip() #in order to convert the tag to string  
+        textRain = span.text.strip()  
         
         try: #I used try because the rain intensity is always decimal so the isdigit function cannot be used
              rain = float(textRain)
